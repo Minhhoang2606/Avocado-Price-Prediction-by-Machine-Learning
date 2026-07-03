@@ -1,0 +1,32 @@
+test_size: 0.2
+random_state: 42
+
+numerical_features:
+  - Total Volume
+  - "4046"
+  - "4225"
+  - "4770"
+  - Total Bags
+  - Small Bags
+  - Large Bags
+  - XLarge Bags
+  - year
+  - month
+  - day
+
+categorical_features:
+  - type
+  - region
+
+rf_param_grid:
+  regressor__n_estimators:
+    - 100
+    - 200
+  regressor__max_depth:
+    - 10
+    - 20
+  regressor__min_samples_split:
+    - 5
+    - 10
+
+cv_folds: 3

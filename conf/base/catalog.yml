@@ -1,0 +1,32 @@
+raw_avocado_data:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/avocado.csv
+
+model_input_table:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/model_input_table.csv
+
+X_train:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/X_train.csv
+
+X_test:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/X_test.csv
+
+y_train:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/y_train.csv
+
+y_test:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/y_test.csv
+
+best_rf_pipeline:
+  type: pickle.PickleDataset
+  filepath: data/06_models/best_rf_pipeline.pkl
+  versioned: true
+
+evaluation_metrics:
+  type: json.JSONDataset
+  filepath: data/08_reporting/evaluation_metrics.json

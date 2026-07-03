@@ -1,0 +1,35 @@
+## Kedro data layers — only raw data is committed to source control
+data/02_intermediate/
+data/03_primary/
+data/04_feature/
+data/05_model_input/
+data/06_models/
+data/07_model_output/
+data/08_reporting/
+
+## Local config overrides (credentials, local paths)
+conf/local/
+
+## Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+## Logs
+logs/
+
+## Jupyter
+.ipynb_checkpoints/
+
+## Environment
+.env
+.venv/
+venv/
+
+## IDE
+.vscode/settings.json
+.idea/
