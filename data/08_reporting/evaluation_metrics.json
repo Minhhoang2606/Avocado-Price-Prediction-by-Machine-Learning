@@ -1,0 +1,332 @@
+{
+  "winner_model": "Ridge Regression",
+  "dataset_sizes": {
+    "train_rows": 11779,
+    "test_rows": 3060,
+    "train_weeks": 131,
+    "test_weeks": 34
+  },
+  "leakage_contrast": {
+    "random_split_mae": 0.09204128862590401,
+    "random_split_rmse": 0.13215447824789384,
+    "random_split_r2": 0.8977847449354182
+  },
+  "models": {
+    "Naive Persistence": {
+      "cv_rmse": 0.18827854134473757,
+      "cv_r2": 0.7885463648028738,
+      "train": {
+        "mae": 0.11858901434756772,
+        "rmse": 0.18228572044482289,
+        "r2": 0.8036884793590222
+      },
+      "test": {
+        "mae": 0.11661111111111111,
+        "rmse": 0.17027534410611983,
+        "r2": 0.8205708849554527
+      },
+      "best_params": {
+        "rule": "y_hat_t = price_lag_1w"
+      }
+    },
+    "Ridge Regression": {
+      "cv_rmse": 0.1722772960146865,
+      "cv_r2": 0.8230536449029803,
+      "train": {
+        "mae": 0.11125213137438732,
+        "rmse": 0.16359367469635136,
+        "r2": 0.8418848426356256
+      },
+      "test": {
+        "mae": 0.11658724688841149,
+        "rmse": 0.1589820190040727,
+        "r2": 0.8435824792243648
+      },
+      "best_params": {
+        "alpha": 100.0
+      }
+    },
+    "Decision Tree": {
+      "cv_rmse": 0.24728938714969856,
+      "cv_r2": 0.6358368936289884,
+      "train": {
+        "mae": 9.613952671004837e-19,
+        "rmse": 1.3258996616374917e-17,
+        "r2": 1.0
+      },
+      "test": {
+        "mae": 0.17751960784313728,
+        "rmse": 0.25208444741286795,
+        "r2": 0.6067384500663336
+      },
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      }
+    },
+    "Random Forest (Default)": {
+      "cv_rmse": 0.17936453475195963,
+      "cv_r2": 0.8077551830481156,
+      "train": {
+        "mae": 0.040207012479837004,
+        "rmse": 0.06019864738900558,
+        "r2": 0.9785901336939794
+      },
+      "test": {
+        "mae": 0.11900127450980391,
+        "rmse": 0.16425098391086207,
+        "r2": 0.8330427273979365
+      },
+      "best_params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      }
+    },
+    "Random Forest (Tuned)": {
+      "cv_rmse": 0.17545954552507817,
+      "cv_r2": 0.8161372808400087,
+      "train": {
+        "mae": 0.08840817888435695,
+        "rmse": 0.12689719541624747,
+        "r2": 0.904864076879898
+      },
+      "test": {
+        "mae": 0.11574067487809504,
+        "rmse": 0.16090884474278616,
+        "r2": 0.8397680140204836
+      },
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 4,
+        "max_features": 0.8,
+        "max_depth": 10
+      }
+    },
+    "HistGradientBoosting (Default)": {
+      "cv_rmse": 0.17859787748113098,
+      "cv_r2": 0.8100594342509428,
+      "train": {
+        "mae": 0.08867603197849608,
+        "rmse": 0.1266073167084904,
+        "r2": 0.9052982295730633
+      },
+      "test": {
+        "mae": 0.11949867461636321,
+        "rmse": 0.16729233647101105,
+        "r2": 0.8268025572444279
+      },
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20
+      }
+    },
+    "HistGradientBoosting (Tuned)": {
+      "cv_rmse": 0.17538871353803936,
+      "cv_r2": 0.8168487194516988,
+      "train": {
+        "mae": 0.10171373788245011,
+        "rmse": 0.14733031852728698,
+        "r2": 0.8717596352380246
+      },
+      "test": {
+        "mae": 0.11672781172418298,
+        "rmse": 0.1623735158377224,
+        "r2": 0.8368377179582505
+      },
+      "best_params": {
+        "min_samples_leaf": 20,
+        "max_leaf_nodes": 15,
+        "max_iter": 200,
+        "learning_rate": 0.03,
+        "l2_regularization": 0.1
+      }
+    }
+  },
+  "ridge_diagnostics": {
+    "overall_chronological_durbin_watson": 1.6562400614567097,
+    "median_within_series_durbin_watson": 1.6559563115204377,
+    "residual_mean": 0.014047450274744628,
+    "residual_std": 0.15838607765675938
+  },
+  "error_slicing": {
+    "by_type": {
+      "conventional": {
+        "mae": 0.11886566917971865,
+        "rmse": 0.15434430463842855,
+        "r2": 0.7246229741766501
+      },
+      "organic": {
+        "mae": 0.11430882459710431,
+        "rmse": 0.16348822697338986,
+        "r2": 0.8060220499015469
+      }
+    },
+    "by_period": {
+      "Aug-Oct 2017 (Peak & Transition)": {
+        "mae": 0.1273930704717787,
+        "rmse": 0.16901615420076652,
+        "r2": 0.8254885002261652
+      },
+      "Nov 2017-Mar 2018 (Normalization)": {
+        "mae": 0.10989792752727941,
+        "rmse": 0.1524397797592717,
+        "r2": 0.7794522740311743
+      }
+    },
+    "easiest_5_regions": [
+      {
+        "mae": 0.055662560289553506,
+        "rmse": 0.07225946512654274,
+        "r2": 0.7528812863972587,
+        "region": "HarrisburgScranton"
+      },
+      {
+        "mae": 0.061084537527758914,
+        "rmse": 0.07684135540590256,
+        "r2": 0.9520556297049086,
+        "region": "DallasFtWorth"
+      },
+      {
+        "mae": 0.07581123831620287,
+        "rmse": 0.09902460596955062,
+        "r2": 0.6916107039381723,
+        "region": "Philadelphia"
+      },
+      {
+        "mae": 0.08314812765765861,
+        "rmse": 0.10397996181356164,
+        "r2": 0.877580726878835,
+        "region": "SouthCarolina"
+      },
+      {
+        "mae": 0.0746326588049276,
+        "rmse": 0.10456312756899146,
+        "r2": 0.30623485302686426,
+        "region": "BuffaloRochester"
+      }
+    ],
+    "hardest_5_regions": [
+      {
+        "mae": 0.22016631739760897,
+        "rmse": 0.2980172463041768,
+        "r2": 0.5935580208216268,
+        "region": "SanFrancisco"
+      },
+      {
+        "mae": 0.20248015476286302,
+        "rmse": 0.25061447251731983,
+        "r2": 0.7931844240479888,
+        "region": "Seattle"
+      },
+      {
+        "mae": 0.15598569162713702,
+        "rmse": 0.23151252901425667,
+        "r2": 0.832447785414334,
+        "region": "RaleighGreensboro"
+      },
+      {
+        "mae": 0.17795813288481918,
+        "rmse": 0.2216892032227965,
+        "r2": 0.8454481764539183,
+        "region": "Portland"
+      },
+      {
+        "mae": 0.15207374743580798,
+        "rmse": 0.20727891925998024,
+        "r2": 0.3976915148204335,
+        "region": "GrandRapids"
+      }
+    ]
+  },
+  "permutation_importance": [
+    {
+      "feature": "price_lag_1w",
+      "importance_mean": 0.07621696795381357,
+      "importance_std": 0.0013605517972874077
+    },
+    {
+      "feature": "price_lag_2w",
+      "importance_mean": 0.05883086992441844,
+      "importance_std": 0.0016516962987055013
+    },
+    {
+      "feature": "price_rolling_mean_4w",
+      "importance_mean": 0.048712878889205925,
+      "importance_std": 0.00136926565420048
+    },
+    {
+      "feature": "price_diff_1w",
+      "importance_mean": 0.008516105216005395,
+      "importance_std": 0.0003742003993430664
+    },
+    {
+      "feature": "type",
+      "importance_mean": 0.005947021123468463,
+      "importance_std": 0.000664118482171194
+    },
+    {
+      "feature": "week_cos",
+      "importance_mean": 0.0059382008220515235,
+      "importance_std": 0.0003514057300496108
+    },
+    {
+      "feature": "log_vol_lag_1w",
+      "importance_mean": 0.004375802651217492,
+      "importance_std": 0.0005058798353043192
+    },
+    {
+      "feature": "month_sin",
+      "importance_mean": 0.0036245238954769445,
+      "importance_std": 0.000425172373400841
+    },
+    {
+      "feature": "price_lag_4w",
+      "importance_mean": 0.002342515275999457,
+      "importance_std": 0.0004940978246050648
+    },
+    {
+      "feature": "log_vol_rolling_mean_4w",
+      "importance_mean": 0.0023127042323474816,
+      "importance_std": 0.00039198956655444304
+    },
+    {
+      "feature": "region",
+      "importance_mean": 0.0010654357645666329,
+      "importance_std": 0.00018110744701653564
+    },
+    {
+      "feature": "week_sin",
+      "importance_mean": 0.0006325468078599294,
+      "importance_std": 0.0003916145126060358
+    },
+    {
+      "feature": "price_rolling_std_4w",
+      "importance_mean": 0.0004994032552021437,
+      "importance_std": 0.0001609460493645512
+    },
+    {
+      "feature": "plu4046_share_lag_1w",
+      "importance_mean": 2.4418805334200377e-05,
+      "importance_std": 4.951120022777024e-05
+    },
+    {
+      "feature": "plu4225_share_lag_1w",
+      "importance_mean": -2.4014685189355233e-05,
+      "importance_std": 5.789558296030135e-06
+    },
+    {
+      "feature": "bag_ratio_lag_1w",
+      "importance_mean": -5.2422294945755896e-05,
+      "importance_std": 1.6265520057071515e-05
+    },
+    {
+      "feature": "month_cos",
+      "importance_mean": -0.0010679048865886525,
+      "importance_std": 0.0001266451480099937
+    }
+  ]
+}

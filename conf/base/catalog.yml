@@ -22,10 +22,22 @@ y_test:
   type: pandas.CSVDataset
   filepath: data/02_intermediate/y_test.csv
 
-best_rf_pipeline:
+train_meta:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/train_meta.csv
+
+test_meta:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/test_meta.csv
+
+best_model_pipeline:
   type: pickle.PickleDataset
-  filepath: data/06_models/best_rf_pipeline.pkl
+  filepath: data/06_models/best_model_pipeline.pkl
   versioned: true
+
+trained_models_bundle:
+  type: pickle.PickleDataset
+  filepath: data/06_models/trained_models_bundle.pkl
 
 evaluation_metrics:
   type: json.JSONDataset

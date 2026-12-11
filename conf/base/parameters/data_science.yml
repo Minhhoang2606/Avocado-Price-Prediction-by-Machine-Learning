@@ -1,22 +1,46 @@
-test_size: 0.2
+excluded_regions:
+  - TotalUS
+  - California
+  - GreatLakes
+  - Midsouth
+  - Northeast
+  - Plains
+  - SouthCentral
+  - Southeast
+  - West
+
+split_date: "2017-08-06"
 random_state: 42
+cv_splits: 5
+rolling_window: 4
 
 numerical_features:
-  - Total Volume
-  - "4046"
-  - "4225"
-  - "4770"
-  - Total Bags
-  - Small Bags
-  - Large Bags
-  - XLarge Bags
-  - year
-  - month
-  - day
+  - price_lag_1w
+  - price_lag_2w
+  - price_lag_4w
+  - price_rolling_mean_4w
+  - price_rolling_std_4w
+  - price_diff_1w
+  - log_vol_lag_1w
+  - log_vol_rolling_mean_4w
+  - bag_ratio_lag_1w
+  - plu4046_share_lag_1w
+  - plu4225_share_lag_1w
+  - week_sin
+  - week_cos
+  - month_sin
+  - month_cos
 
 categorical_features:
   - type
   - region
+
+ridge_alphas:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
 
 rf_param_grid:
   regressor__n_estimators:
@@ -25,8 +49,37 @@ rf_param_grid:
   regressor__max_depth:
     - 10
     - 20
-  regressor__min_samples_split:
-    - 5
-    - 10
+    - null
+  regressor__min_samples_leaf:
+    - 1
+    - 2
+    - 4
+  regressor__max_features:
+    - sqrt
+    - 0.5
+    - 0.8
 
-cv_folds: 3
+rf_n_iter: 12
+
+hgb_param_grid:
+  regressor__learning_rate:
+    - 0.03
+    - 0.05
+    - 0.1
+  regressor__max_iter:
+    - 200
+    - 350
+  regressor__max_leaf_nodes:
+    - 15
+    - 31
+    - 63
+  regressor__min_samples_leaf:
+    - 10
+    - 20
+    - 40
+  regressor__l2_regularization:
+    - 0.0
+    - 0.1
+    - 1.0
+
+hgb_n_iter: 15

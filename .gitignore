@@ -5,7 +5,10 @@ data/04_feature/
 data/05_model_input/
 data/06_models/
 data/07_model_output/
-data/08_reporting/
+data/08_reporting/*
+!data/08_reporting/article/
+!data/08_reporting/article/*.png
+!data/08_reporting/evaluation_metrics.json
 
 ## Local config overrides (credentials, local paths)
 conf/local/
@@ -21,6 +24,7 @@ build/
 
 ## Logs
 logs/
+run.log
 
 ## Jupyter
 .ipynb_checkpoints/
