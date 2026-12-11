@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 import pandas as pd
 import seaborn as sns
@@ -427,8 +428,88 @@ def generate_eda_figures(df_clean: pd.DataFrame) -> None:
     save_figure(fig, "fig4b_correlation_heatmap.png")
 
 
+def generate_workflow_diagram() -> None:
+    """
+    Render a clean 8-stage horizontal workflow diagram (fig0_pipeline_workflow.png)
+    so the architecture renders reliably across Hashnode, Medium, and GitHub.
+    """
+    fig, ax = plt.subplots(figsize=(13.5, 4.8), facecolor="white")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 40)
+    ax.axis("off")
+
+    # Define 8 stages arranged in two left-to-right rows with cohesive color groups
+    stages = [
+        # Row 1: Data Audit & Feature Engineering (slate-blue)
+        (3.0, 23.0, "1. Raw CSV", "avocado.csv (18,249 rows)", "#eff6ff", "#1f77b4", "#0e3b5c"),
+        (27.5, 23.0, "2. Dataset Audit", "45 Non-Overlapping Cities", "#eff6ff", "#1f77b4", "#0e3b5c"),
+        (52.0, 23.0, "3. Hypothesis EDA", "Trends, Skew & Collinearity", "#eff6ff", "#1f77b4", "#0e3b5c"),
+        (76.5, 23.0, "4. Gap-Safe Features", "W-SUN Lags, Rolling & Sin/Cos", "#f0fdfa", "#2a9d8f", "#134e4a"),
+        # Row 2: Validation, Tuning, Diagnostics & Deployment (teal -> warm amber)
+        (3.0, 5.0, "5. Chronological Split", "Cutoff 2017-08-06 & Date CV", "#f0fdfa", "#2a9d8f", "#134e4a"),
+        (27.5, 5.0, "6. Model Benchmarks", "Naive Floor, Linear & Trees", "#f0fdfa", "#2a9d8f", "#134e4a"),
+        (52.0, 5.0, "7. Time-Aware Tuning", "best_estimator_ & Diagnostics", "#fff7ed", "#e67e22", "#7a3b00"),
+        (76.5, 5.0, "8. Explain & Deploy", "Permutation Imp. & Kedro", "#fff7ed", "#e67e22", "#7a3b00"),
+    ]
+
+    box_w, box_h = 20.5, 9.2
+    for x, y, title, subtitle, fc, ec, tc in stages:
+        card = FancyBboxPatch(
+            (x, y),
+            box_w,
+            box_h,
+            boxstyle="round,pad=0.35,rounding_size=1.2",
+            facecolor=fc,
+            edgecolor=ec,
+            linewidth=1.8,
+            zorder=2,
+        )
+        ax.add_patch(card)
+        ax.text(x + box_w / 2, y + 6.0, title, ha="center", va="center", fontsize=11, fontweight="bold", color=tc, zorder=3)
+        ax.text(x + box_w / 2, y + 2.8, subtitle, ha="center", va="center", fontsize=9.1, color="#334155", zorder=3)
+
+    # Draw horizontal arrows across Row 1 and Row 2
+    arrow_kw = dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", color="#475569", lw=1.7, zorder=4)
+    for row_y in (23.0 + box_h / 2, 5.0 + box_h / 2):
+        for x_start in (3.0, 27.5, 52.0):
+            ax.annotate(
+                "",
+                xy=(x_start + 24.5 - 0.45, row_y),
+                xytext=(x_start + box_w + 0.45, row_y),
+                arrowprops=arrow_kw,
+            )
+
+    # Draw a clean stepped connector from Stage 4 (Row 1 right) down-left to Stage 5 (Row 2 left)
+    mid_y = 18.6
+    x4_mid = 76.5 + box_w / 2
+    x5_mid = 3.0 + box_w / 2
+    ax.plot([x4_mid, x4_mid, x5_mid], [23.0 - 0.35, mid_y, mid_y], color="#475569", linewidth=1.7, zorder=1)
+    ax.annotate(
+        "",
+        xy=(x5_mid, 5.0 + box_h + 0.45),
+        xytext=(x5_mid, mid_y),
+        arrowprops=arrow_kw,
+    )
+
+    ax.text(
+        50,
+        36.8,
+        "End-to-End Leak-Free Avocado Price Forecasting Workflow",
+        ha="center",
+        va="center",
+        fontsize=13.5,
+        fontweight="bold",
+        color="#0f172a",
+    )
+
+    WORKSPACE_FIG_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(WORKSPACE_FIG_DIR / "fig0_pipeline_workflow.png", dpi=180, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     cleaned_df = audit_dataset(RAW_DATA_PATH)
     print_eda_statistics(cleaned_df)
     generate_eda_figures(cleaned_df)
-    print(f"\nAll 5 EDA figures saved successfully to {WORKSPACE_FIG_DIR}.")
+    generate_workflow_diagram()
+    print(f"\nAll 6 figures (workflow + 5 EDA) saved successfully to {WORKSPACE_FIG_DIR}.")

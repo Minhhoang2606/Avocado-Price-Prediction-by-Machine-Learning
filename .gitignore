@@ -37,3 +37,6 @@ venv/
 ## IDE
 .vscode/settings.json
 .idea/
+
+## Local article drafts
+article_draft.md
